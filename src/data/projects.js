@@ -1,0 +1,113 @@
+import { person } from "./portfolio.js";
+export const projects = [
+  {
+    name: "DocMind AI",
+    subtitle: "Full Stack AI Document Assistant",
+    art: "docmind",
+    screenshot: "/images/docmind/screenshot.webp",
+    status: "Live and deployed",
+    date: "November 2026",
+    description:
+      "Upload a PDF, ask a question and receive a streamed answer grounded in the document’s content.",
+    architecture:
+      "A React interface sends documents and questions to Spring Boot. Asynchronous ingestion extracts text with OCR when needed. Gemini embeddings and PostgreSQL with pgvector power hybrid retrieval, and Spring AI coordinates response generation.",
+    challenge:
+      "Recover interrupted ingestion, isolate documents between anonymous workspaces and choose a fallback AI provider before the response stream begins.",
+    features: [
+      "Retrieval-Augmented Generation (RAG)",
+      "Gemini embeddings",
+      "Hybrid vector and keyword search",
+      "Conversational memory",
+      "Real-time response streaming",
+      "Tesseract OCR for scanned PDFs",
+      "Persistent asynchronous ingestion",
+      "Processing restart recovery",
+      "Groq and Gemini provider fallback before streaming",
+      "Anonymous workspaces and document access isolation",
+      "Rate limiting and automatic document retention cleanup",
+      "Preloaded demo document",
+      "Interactive personal portfolio chatbot",
+    ],
+    tech: [
+      "Java 21",
+      "Spring Boot",
+      "Spring AI",
+      "React",
+      "PostgreSQL",
+      "pgvector",
+      "Groq",
+      "Gemini",
+      "Tesseract",
+      "AWS EC2",
+      "Nginx",
+      "Linux",
+    ],
+    repo: person.github + "/DocMind-ai",
+    live: person.assistant,
+  },
+  {
+    name: "Distributed Order Processing System",
+    subtitle: "Event-Driven Microservices",
+    art: "orders",
+    description:
+      "Order, Product and Payment services coordinate transactions asynchronously through Apache Kafka.",
+    architecture:
+      "The three microservices exchange Kafka events. PostgreSQL stores transactional state, while an outbox connects database updates to event publication.",
+    challenge:
+      "Keep inventory updates atomic, handle duplicate messages and compensate for failures across a distributed order workflow.",
+    features: [
+      "Kafka-based asynchronous communication",
+      "Idempotent consumers",
+      "Atomic inventory updates",
+      "Saga Pattern",
+      "Compensating transactions",
+      "Transactional Outbox Pattern",
+      "Retry mechanisms",
+      "Dead-event handling",
+      "Correlation ID-based distributed request tracing",
+    ],
+    tech: [
+      "Java",
+      "Spring Boot",
+      "Apache Kafka",
+      "PostgreSQL",
+      "Docker",
+      "Microservices",
+    ],
+    repo: person.github + "/Distributed-Order-Processing-System",
+  },
+  {
+    name: "Advanced Authentication System",
+    subtitle: "Secure Identity and Access Management",
+    art: "identity",
+    description:
+      "An identity platform that combines secure account management with risk-based authentication.",
+    architecture:
+      "Spring Security manages JWT and OAuth2 authentication, with PostgreSQL for persistent account data and Redis for rate limiting.",
+    challenge:
+      "Balance trusted-device access with additional verification for risky sign-ins, and manage token revocation throughout the session lifecycle.",
+    features: [
+      "JWT authentication",
+      "Refresh token rotation",
+      "Google and GitHub OAuth2",
+      "Email verification",
+      "Password recovery",
+      "Multi-factor authentication",
+      "Redis-based rate limiting",
+      "Risk-based authentication",
+      "Trusted devices",
+      "Audit and login activity logging",
+      "Token blacklisting",
+    ],
+    tech: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "PostgreSQL",
+      "Redis",
+      "OAuth2",
+      "AWS EC2",
+    ],
+    repo: person.github + "/Advanced-Authentication-System",
+  },
+];
