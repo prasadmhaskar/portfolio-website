@@ -1,7 +1,7 @@
 export const skills = [
   [
     "Backend",
-    "Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, REST APIs",
+    "Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, REST APIs, JWT, OAuth2",
   ],
   ["Frontend", "React, JavaScript, HTML5, CSS3"],
   [
@@ -10,9 +10,9 @@ export const skills = [
   ],
   [
     "Distributed Systems",
-    "Apache Kafka, Microservices, Saga Pattern, Transactional Outbox",
+    "Event-Driven Architecture, Apache Kafka, Microservices, Saga Pattern, Transactional Outbox",
   ],
-  ["Databases", "PostgreSQL, pgvector, Redis, MySQL"],
+  ["Databases", "SQL, PostgreSQL, pgvector, Redis, MySQL"],
   ["Cloud and DevOps", "AWS EC2, Docker, Nginx, Linux"],
   [
     "Development and Testing",

@@ -8,9 +8,14 @@ import { projects } from "./src/data/projects.js";
 export default defineConfig(({ mode }) => {
   const { VITE_SITE_URL } = loadEnv(mode, process.cwd(), "VITE_");
   const origin = VITE_SITE_URL ? new URL(VITE_SITE_URL).origin : "";
-  const assets = [person.resume, person.photo, projects[0].screenshot].filter(
-    (path) => existsSync("public" + path),
-  );
+  const assets = [
+    person.photo,
+    ...projects.flatMap((project) =>
+      (project.screenshots ?? []).flatMap(({ src, small }) =>
+        small ? [src, small] : [src],
+      ),
+    ),
+  ].filter((path) => existsSync("public" + path));
   return {
     define: { __AVAILABLE_ASSETS__: JSON.stringify(assets) },
     plugins: [
@@ -27,6 +32,19 @@ export default defineConfig(({ mode }) => {
           return [
             meta("property", "og:image", image),
             meta("name", "twitter:image", image),
+            meta("property", "og:image:type", "image/png"),
+            meta("property", "og:image:width", "1200"),
+            meta("property", "og:image:height", "630"),
+            meta(
+              "property",
+              "og:image:alt",
+              "Prasad Mhaskar, Java Full Stack Developer",
+            ),
+            meta(
+              "name",
+              "twitter:image:alt",
+              "Prasad Mhaskar, Java Full Stack Developer",
+            ),
             {
               tag: "script",
               attrs: { type: "application/ld+json" },

@@ -276,6 +276,11 @@ h2 span {
   font-size: clamp(14px, 1.13vw, 18px);
   line-height: 1.7;
 }
+.hero-stack {
+  color: var(--muted);
+  font: 400 11px/1.6 var(--mono);
+  margin: -10px 0 21px;
+}
 .actions {
   flex-wrap: wrap;
   gap: 12px;
@@ -488,7 +493,8 @@ h2 span {
   margin-top: 0;
 }
 .portrait {
-  object-fit: cover;
+  width: min(100%, 240px);
+  height: auto;
   border-radius: 5px;
 }
 .project {
@@ -516,6 +522,30 @@ h2 span {
 .project-cover img {
   width: 100%;
   height: auto;
+}
+.project-screenshot {
+  min-width: 0;
+  margin: 0 0 20px;
+}
+.project-cover .project-screenshot {
+  margin-inline: clamp(12px, 2vw, 24px);
+}
+.project-screenshot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.project-screenshot figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.project-screenshot figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
 }
 .plate {
   padding: 19px 22px;
@@ -607,24 +637,72 @@ details[open] > summary svg {
 .assistant .btn {
   margin-top: 12px;
 }
-.questions {
+.assistant .project-screenshot {
   align-self: center;
-  border: 1px solid #39435c;
-  background: #141a2b;
-  border-radius: 6px;
-  padding: 24px;
+  width: min(100%, 480px);
+  justify-self: center;
+}
+.questions {
+  margin-top: 26px;
 }
 .questions h3 {
   display: flex;
-  gap: 12px;
   align-items: center;
-  font-size: 20px;
+  gap: 9px;
+  font-size: 17px;
 }
-.questions p {
-  border-top: 1px solid #354055;
-  margin: 13px 0 0;
-  padding-top: 12px;
+.questions ul {
+  margin-top: 10px;
   color: #c1cce2;
+  font-size: 13px;
+}
+.questions li {
+  padding-block: 6px;
+  border-top: 1px solid #354055;
+}
+.highlights {
+  margin-bottom: 18px;
+}
+.highlights h4 {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.highlights ul {
+  list-style: disc;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.highlights li::marker {
+  color: var(--accent);
+}
+.gallery-selector {
+  margin: 0 clamp(12px, 2vw, 24px) 12px;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.gallery-selector button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font: 400 11px/1.6 var(--mono);
+  color: var(--muted);
+}
+.gallery-selector button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: #477184;
+  background: #122532;
+}
+.screenshot-gallery .project-screenshot img {
+  aspect-ratio: 1920 / 974;
+  object-fit: contain;
+  background: #0c121a;
+}
+.details-grid img {
+  height: auto;
+  margin-block: 12px 20px;
 }
 .skill-grid {
   display: grid;
@@ -638,7 +716,7 @@ details[open] > summary svg {
   padding: 24px;
 }
 .skill-grid article:last-child {
-  grid-column: span 2;
+  grid-column: 1 / -1;
 }
 .skill-grid svg,
 .certs svg {
@@ -848,9 +926,6 @@ footer small {
   }
   .hero-art {
     margin: 0;
-  }
-  .desktop-br {
-    display: none;
   }
   .focus-strip .focus-label {
     display: none;

@@ -1,10 +1,36 @@
 import { person } from "./portfolio.js";
+export const portfolioScreenshot = {
+  src: "/images/docmind-portfolio.webp",
+  width: 793,
+  height: 811,
+  caption: "Portfolio chatbot",
+  alt: "DocMind’s portfolio assistant answering questions about Prasad’s technologies and projects with references to source pages",
+};
+
 export const projects = [
   {
     name: "DocMind AI",
     subtitle: "Full Stack AI Document Assistant",
     art: "docmind",
-    screenshot: "/images/docmind/screenshot.webp",
+    screenshots: [
+      {
+        src: "/images/docmind-chat.webp",
+        small: "/images/docmind-chat-960.webp",
+        width: 1920,
+        height: 974,
+        caption: "PDF chat",
+        alt: "DocMind chat showing sample collection instructions retrieved from an uploaded PDF",
+      },
+      {
+        src: "/images/docmind-dashboard.webp",
+        small: "/images/docmind-dashboard-960.webp",
+        width: 1920,
+        height: 974,
+        caption: "Dashboard",
+        alt: "DocMind dashboard offering PDF upload, portfolio questions and a demo document",
+      },
+      portfolioScreenshot,
+    ],
     status: "Live and deployed",
     date: "November 2026",
     description:
@@ -13,6 +39,21 @@ export const projects = [
       "A React interface sends documents and questions to Spring Boot. Asynchronous ingestion extracts text with OCR when needed. Gemini embeddings and PostgreSQL with pgvector power hybrid retrieval, and Spring AI coordinates response generation.",
     challenge:
       "Recover interrupted ingestion, isolate documents between anonymous workspaces and choose a fallback AI provider before the response stream begins.",
+    highlights: [
+      "RAG with hybrid vector and keyword search",
+      "Real-time streaming and conversation memory",
+      "OCR and persistent document processing",
+      "Groq and Gemini automatic fallback",
+    ],
+    visibleTech: [
+      "Java 21",
+      "Spring Boot",
+      "Spring AI",
+      "React",
+      "PostgreSQL",
+      "pgvector",
+      "AWS EC2",
+    ],
     features: [
       "Retrieval-Augmented Generation (RAG)",
       "Gemini embeddings",
@@ -43,7 +84,7 @@ export const projects = [
       "Linux",
     ],
     repo: person.github + "/DocMind-ai",
-    live: person.assistant,
+    live: "https://docmind-ai.duckdns.org",
   },
   {
     name: "Distributed Order Processing System",
@@ -55,6 +96,13 @@ export const projects = [
       "The three microservices exchange Kafka events. PostgreSQL stores transactional state, while an outbox connects database updates to event publication.",
     challenge:
       "Keep inventory updates atomic, handle duplicate messages and compensate for failures across a distributed order workflow.",
+    highlights: [
+      "Event-driven Kafka microservices",
+      "Saga and compensating transactions",
+      "Transactional Outbox Pattern",
+      "Idempotent consumers and atomic inventory updates",
+    ],
+    visibleTech: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Docker"],
     features: [
       "Kafka-based asynchronous communication",
       "Idempotent consumers",
@@ -86,6 +134,20 @@ export const projects = [
       "Spring Security manages JWT and OAuth2 authentication, with PostgreSQL for persistent account data and Redis for rate limiting.",
     challenge:
       "Balance trusted-device access with additional verification for risky sign-ins, and manage token revocation throughout the session lifecycle.",
+    highlights: [
+      "JWT and refresh token rotation",
+      "Google and GitHub OAuth2",
+      "Risk-based multi-factor authentication",
+      "Redis rate limiting and token blacklisting",
+    ],
+    visibleTech: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "PostgreSQL",
+      "Redis",
+      "OAuth2",
+    ],
     features: [
       "JWT authentication",
       "Refresh token rotation",

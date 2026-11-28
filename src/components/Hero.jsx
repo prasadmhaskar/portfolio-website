@@ -43,9 +43,10 @@ export default function Hero() {
             <span aria-hidden="true">&gt;_</span> {person.title}
           </p>
           <p className="intro">
-            Building backend systems, distributed applications
-            <br className="desktop-br" /> and AI-powered experiences.
+            Building secure backend systems, event-driven microservices and
+            AI-powered full-stack applications.
           </p>
+          <p className="hero-stack">Java · Spring Boot · React · Kafka · AWS</p>
           <div className="actions">
             <a className="btn primary magnetic" href="#projects">
               Explore My Work <ArrowUpRight size={17} />
@@ -65,8 +66,8 @@ export default function Hero() {
             style={{ y: reduce ? 0 : y }}
             fetchPriority="high"
             src="/images/system-core.svg"
-            width="680"
-            height="570"
+            width="660"
+            height="500"
             alt="Isometric schematic of a layered computing system with connected circuits"
           />
           <figcaption>

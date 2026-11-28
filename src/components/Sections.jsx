@@ -15,6 +15,8 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { person, journey, certifications, questions } from "../data/portfolio";
+import { portfolioScreenshot } from "../data/projects";
+import Screenshot from "./Screenshot";
 import { skills } from "../data/skills";
 import { Eyebrow, Resume, Socials, hasAsset } from "./Shared";
 
@@ -33,10 +35,10 @@ export function About() {
             <img
               className="portrait"
               loading="lazy"
-              width="200"
-              height="240"
+              width="600"
+              height="600"
               src={person.photo}
-              alt={person.name}
+              alt={`Portrait of ${person.name}`}
             />
           )}
         </div>
@@ -74,18 +76,28 @@ export function Assistant() {
             Explore my technical skills, projects, education and professional
             background through an interactive assistant powered by DocMind AI.
           </p>
-          <a className="btn primary magnetic" href={person.assistant}>
-            Open AI assistant <ArrowUpRight size={17} />
+          <a
+            className="btn primary magnetic"
+            href={person.assistant}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat with My AI Assistant <ArrowUpRight size={17} />
           </a>
+          <div className="questions">
+            <h3>
+              <MessageSquare size={18} /> Questions to try
+            </h3>
+            <ul>
+              {questions.map((q) => (
+                <li key={q}>{q}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="questions">
-          <h3>
-            <MessageSquare size={18} /> Questions to try
-          </h3>
-          {questions.map((q) => (
-            <p key={q}>{q}</p>
-          ))}
-        </div>
+        {hasAsset(portfolioScreenshot.src) && (
+          <Screenshot shot={portfolioScreenshot} />
+        )}
       </div>
     </section>
   );

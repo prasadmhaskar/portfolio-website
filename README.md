@@ -31,13 +31,15 @@ Open the local URL printed by Vite. Use `npm ci` for a clean install matching th
 | `src/index.css` | Typography, colors, breakpoints and motion |
 | `index.html` and `vite.config.js` | Search and social metadata, build-time structured data and domain handling |
 
-Place the actual résumé at `public/documents/prasad-mhaskar-resume.pdf`. For a profile portrait, use `public/images/prasad-mhaskar.webp`. For a DocMind screenshot, use `public/images/docmind/screenshot.webp`. Restart Vite or rebuild after adding these files. The build checks their presence before enabling the download, displaying the portrait or replacing the DocMind diagram.
+The header, hero and contact résumé links open the Google Drive viewer. Update `person.resume` in `src/data/portfolio.js` when the sharing URL changes.
+
+The About portrait uses `public/images/profile.webp`, optimized from `profile.jpg`. The DocMind gallery opens on the PDF chat and also includes the dashboard and portfolio chatbot. The two landscape captures have 960-pixel variants and full-resolution 1920-pixel WebPs. The assistant section and gallery share the original-size 793 × 811 lossless portfolio chatbot WebP. The original PNG and JPG files are preserved in `public/images/`. When replacing a screenshot, update both WebP sizes and its description in `src/data/projects.js`. For a screenshot with a single size, omit its optional small variant. Restart Vite or rebuild after adding assets.
 
 The hero illustration lives at `public/images/system-core.svg`. The project diagrams are `public/images/docmind.svg`, `public/images/orders.svg` and `public/images/identity.svg`. Replace the social card at `public/images/social-preview.png` (1200 × 630) and the favicon at `public/favicon.svg`. Fonts are bundled locally.
 
 ## Production domain
 
-Set `VITE_SITE_URL` to the final HTTPS origin in your hosting provider’s build environment, or in an untracked local `.env.production.local`. Build again. Vite adds the canonical URL, absolute social image URLs, a single-page sitemap and a sitemap reference in robots.txt. Leave this variable empty while the production domain is undecided. Only public values belong in Vite environment variables.
+After Vercel assigns the production URL, set `VITE_SITE_URL` to the final HTTPS origin in your hosting provider’s build environment, or in an untracked local `.env.production.local`. Build again. Vite adds the canonical URL, absolute social image URLs, a single-page sitemap and a sitemap reference in robots.txt. Leave this variable empty while the production domain is undecided. Only public values belong in Vite environment variables.
 
 ## Static hosting
 
@@ -47,4 +49,4 @@ Commit the source and lockfile to your repository, then connect that repository 
 - **Netlify** — Import an existing project from Git, enter the build and publish settings above and deploy. A local production build can also be uploaded as a static folder.
 - **Cloudflare Pages** — Create a Pages project, connect the repository, choose the React (Vite) preset and use the same build settings.
 
-All navigation uses same-page anchors. The host only needs to serve static files from the domain root. The contact section uses mailto and the Clipboard API, which requires HTTPS or localhost. Optional credential links, a real portrait, a screenshot and the résumé can be added independently.
+All navigation uses same-page anchors. The host only needs to serve static files from the domain root. The contact section uses mailto and the Clipboard API, which requires HTTPS or localhost. Credential links are optional.

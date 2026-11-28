@@ -5,9 +5,9 @@ export const person = {
   email: "prasadmhaskar33@gmail.com",
   github: "https://github.com/prasadmhaskar",
   linkedin: "https://www.linkedin.com/in/prasadmhaskar/",
-  assistant: "https://docmind-ai.duckdns.org",
-  resume: "/documents/prasad-mhaskar-resume.pdf",
-  photo: "/images/prasad-mhaskar.webp",
+  assistant: "https://docmind-ai.duckdns.org/chat/1",
+  resume: "https://drive.google.com/file/d/1u6lNW2ffIxwjI_WkGnhGr9ZAq1FU4CKO/view?usp=sharing",
+  photo: "/images/profile.webp",
   roles: [
     "Java Developer",
     "Java Backend Developer",
@@ -35,7 +35,7 @@ export const journey = [
     "August 2025 – Present",
     "Independent Software Development",
     "Personal projects",
-    "Building Java backend services, full-stack applications, distributed systems and AI-powered applications.",
+    "Designed, developed and deployed Java full-stack applications, event-driven microservices and AI-powered systems, with hands-on experience across backend development, frontend integration and AWS deployment.",
   ],
   [
     "November 2021 – March 2025",
