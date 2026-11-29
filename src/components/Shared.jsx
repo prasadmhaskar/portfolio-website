@@ -4,7 +4,12 @@ import { person } from "../data/portfolio";
 export const hasAsset = (path) => __AVAILABLE_ASSETS__.includes(path);
 export function Resume({ compact = false }) {
   return (
-    <a className="btn secondary" href={person.resume}>
+    <a
+      className="btn secondary"
+      href={person.resume}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <Download size={15} />
       {compact ? "Resume" : "Download Resume"}
     </a>

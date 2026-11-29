@@ -6,7 +6,7 @@ export const person = {
   github: "https://github.com/prasadmhaskar",
   linkedin: "https://www.linkedin.com/in/prasadmhaskar/",
   assistant: "https://docmind-ai.duckdns.org/chat/1",
-  resume: "https://drive.google.com/file/d/1u6lNW2ffIxwjI_WkGnhGr9ZAq1FU4CKO/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/14JAbIEQ__8We_NKK7T4yJcCMzXMX9Eaf/view?usp=sharing",
   photo: "/images/profile.webp",
   roles: [
     "Java Developer",
