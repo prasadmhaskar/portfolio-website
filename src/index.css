@@ -503,7 +503,7 @@ h2 span {
   grid-template-columns: 1fr 1fr;
   margin-top: 26px;
   background: #101822;
-  border: 1px solid var(--line);
+  border: 2px solid #5c748b;
   border-radius: 9px;
   overflow: hidden;
 }
@@ -945,6 +945,14 @@ footer small {
   }
   .role {
     font-size: 18px;
+  }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-main {
+    grid-template-columns: 1fr;
+  }
+  .hero-art {
+    display: none;
   }
 }
 @media (max-width: 640px) {
