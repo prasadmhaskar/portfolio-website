@@ -1,7 +1,8 @@
 import { useState } from "react";
 import {
   ArrowUpRight,
-  ArrowUp,
+  Heart,
+  Pointer,
   Copy,
   Check,
   Database,
@@ -212,20 +213,13 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="shell">
-      <div>
-        <strong>{person.name}</strong>
-        <p>
-          {person.title} · {person.location}
+    <footer className="site-footer">
+      <div className="shell footer-inner">
+        <p className="footer-thanks">
+          Thanks <Heart aria-hidden="true" /> for visiting
         </p>
-        <small>
-          © {new Date().getFullYear()} {person.name}
-        </small>
-      </div>
-      <div>
-        <Socials />
-        <a className="top" href="#home">
-          Back to top <ArrowUp size={15} />
+        <a className="top" href="#home" aria-label="Go to top" title="Go to top">
+          <Pointer size={26} aria-hidden="true" />
         </a>
       </div>
     </footer>

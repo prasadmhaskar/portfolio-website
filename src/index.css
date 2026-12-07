@@ -324,16 +324,14 @@ h2 span {
 .hero-copy > .socials {
   margin-top: 24px;
 }
-.socials a,
-.top {
+.socials a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
   color: var(--muted);
 }
-.socials a:hover,
-.top:hover {
+.socials a:hover {
   color: var(--accent);
 }
 .in-symbol {
@@ -799,23 +797,39 @@ details[open] > summary svg {
   background: #eaede9;
   border-color: #c7ccce;
 }
-footer {
+.site-footer {
+  background: #171b27;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: clamp(96px, 9vw, 134px);
+}
+.footer-thanks {
+  grid-column: 2;
   display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 35px;
-  color: var(--muted);
+  align-items: center;
+  gap: 0.35em;
+  font: 400 clamp(16px, 2.1vw, 26px) / 1.4 var(--display);
 }
-footer strong {
-  color: white;
-}
-footer p,
-footer small {
-  font-size: 12px;
+.footer-thanks svg {
+  width: 1em;
+  height: 1em;
+  color: #ed3652;
+  fill: currentColor;
 }
 .top {
-  margin-top: 14px;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5vw, 66px);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: #080b12;
+}
+.top:hover {
+  color: var(--accent);
 }
 .cursor > * {
   pointer-events: none;
@@ -1053,9 +1067,6 @@ footer small {
   }
   .email-row {
     gap: 8px;
-  }
-  footer {
-    flex-direction: column;
   }
   .contact .socials {
     gap: 10px;
